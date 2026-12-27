@@ -4,17 +4,17 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page-bg: #211f1b;
-  --surface-base: #2b2823;
-  --surface-subtle: #34312b;
-  --surface-hover: #3e3a31;
-  --surface-emphasis: #4a4030;
-  --surface-translucent: #2b2823eb;
-  --surface-accent: #403829;
-  --surface-success: #303b2c;
-  --surface-purple: #40333c;
-  --surface-warning: #443325;
-  --surface-danger: #462e2a;
+  --page-bg: #2d2a25;
+  --surface-base: #37332d;
+  --surface-subtle: #403c35;
+  --surface-hover: #49453c;
+  --surface-emphasis: #534938;
+  --surface-translucent: #37332deb;
+  --surface-accent: #4b4232;
+  --surface-success: #3a4536;
+  --surface-purple: #4b3e47;
+  --surface-warning: #4f3e30;
+  --surface-danger: #503936;
   --text-primary: #ebe5d9;
   --text-muted: #c1b9aa;
   --text-accent: #f0dc9f;
@@ -28,7 +28,7 @@
   --fill-purple: #926681;
   --fill-warning: #b9814e;
   --fill-danger: #ad6554;
-  --border-subtle: #504a40;
+  --border-subtle: #5c554a;
   --border-accent: #c2ab75;
   --border-success: #829d75;
   --border-purple: #ae889f;
@@ -81,7 +81,7 @@
 }
 :root[data-theme="dark"]
   :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
-  border-color: #877d6b;
+  border-color: #968b78;
 }
 @media (max-width: 380px) {
   .topbar-actions {
