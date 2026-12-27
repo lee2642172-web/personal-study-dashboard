@@ -17,7 +17,6 @@ import {
 } from "./Dashboard";
 import { LectureQuickCheck } from "./LectureQuickCheck";
 import { TodayLearning } from "./TodayLearning";
-import { HomeTodos } from "./HomeTodos";
 import { DayBook } from "./DayBook";
 import { isDayBook, getDayBook, dayRoundTotal } from "./dayLearning";
 import { useState } from "react";
@@ -257,13 +256,10 @@ export function Home() {
             {personal.label} · {personal.week}주째
           </span>
         }
-        description="학습·할 일·과업 작업의 누적시간과 강의 진도를 한눈에 확인하세요."
+        description="오늘의 기록과 기간별 학습시간을 한눈에 확인하세요."
       />
       <StudyTimeSummary />
-      <div className="home-daily-grid">
-        <TodayLearning compact />
-        <HomeTodos />
-      </div>
+      <TodayLearning compact />
       <div className="dashboard-main-grid">
         <StudyTimeChart />
       </div>

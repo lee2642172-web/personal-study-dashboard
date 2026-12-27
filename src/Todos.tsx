@@ -353,9 +353,7 @@ export function TodoBoard() {
       <header className="todo-board-heading">
         <div>
           <h2>일반 할 일</h2>
-          <p>
-            HOME에서 처리한 할 일을 모아 총 시간을 한 번에 기록할 수 있습니다.
-          </p>
+          <p>할 일을 완료할 때 소요시간을 입력하면 HOME 통계에 반영됩니다.</p>
         </div>
       </header>
       <form className="todo-add-form" onSubmit={add}>

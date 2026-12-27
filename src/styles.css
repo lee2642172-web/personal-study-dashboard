@@ -5221,17 +5221,6 @@ footer > span:first-child {
 }
 
 /* Compact HOME todo panel uses the same completion records as the task menu. */
-.home-daily-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: stretch;
-  margin-bottom: 20px;
-}
-.home-daily-grid > .today-learning {
-  margin-bottom: 0;
-  min-width: 0;
-}
 .home-todos {
   min-width: 0;
   padding: 20px;
@@ -5378,11 +5367,6 @@ footer > span:first-child {
 .home-todos-feedback > button {
   font-size: 10px;
   margin-top: 10px;
-}
-@media (max-width: 1050px) {
-  .home-daily-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 @media (max-width: 650px) {
   .home-todos {
