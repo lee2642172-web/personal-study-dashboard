@@ -14,12 +14,10 @@ import {
   StudyTimeSummary,
   StudyTimeChart,
   CustomsDashboard,
-  EnglishDashboard,
 } from "./Dashboard";
 import { LectureQuickCheck } from "./LectureQuickCheck";
 import { TodayLearning } from "./TodayLearning";
 import { HomeTodos } from "./HomeTodos";
-import { EbsReviewPanel } from "./EbsReview";
 import { DayBook } from "./DayBook";
 import { isDayBook, getDayBook, dayRoundTotal } from "./dayLearning";
 import { useState } from "react";
@@ -266,16 +264,9 @@ export function Home() {
         <TodayLearning compact />
         <HomeTodos />
       </div>
-      <EbsReviewPanel compact />
       <div className="dashboard-main-grid">
         <StudyTimeChart />
       </div>
-      <Section title="영어 학습 현황" tag="LANGUAGES · MAIN" link="/english">
-        <div className="home-english-grid">
-          <EbsCard />
-          <EnglishDashboard />
-        </div>
-      </Section>
     </>
   );
 }
