@@ -4,32 +4,32 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page-bg: #2d2a25;
-  --surface-base: #37332d;
-  --surface-subtle: #403c35;
-  --surface-hover: #49453c;
-  --surface-emphasis: #534938;
-  --surface-translucent: #37332deb;
-  --surface-accent: #4b4232;
+  --page-bg: #343024;
+  --surface-base: #403b2b;
+  --surface-subtle: #4a4431;
+  --surface-hover: #534c35;
+  --surface-emphasis: #5b502e;
+  --surface-translucent: #403b2beb;
+  --surface-accent: #574b25;
   --surface-success: #3a4536;
   --surface-purple: #4b3e47;
   --surface-warning: #4f3e30;
   --surface-danger: #503936;
-  --text-primary: #ebe5d9;
-  --text-muted: #c1b9aa;
-  --text-accent: #f0dc9f;
+  --text-primary: #f6efd9;
+  --text-muted: #dad0b4;
+  --text-accent: #fff191;
   --text-success: #b9d5a4;
   --text-purple: #e0bcd4;
   --text-warning: #f1bf8c;
   --text-danger: #f4aa99;
-  --fill-accent: #e2cd93;
+  --fill-accent: #ffe574;
   --on-accent: var(--page-bg);
   --fill-success: #65805a;
   --fill-purple: #926681;
   --fill-warning: #b9814e;
   --fill-danger: #ad6554;
-  --border-subtle: #5c554a;
-  --border-accent: #c2ab75;
+  --border-subtle: #6b6143;
+  --border-accent: #e6c85d;
   --border-success: #829d75;
   --border-purple: #ae889f;
   --border-warning: #c59665;
@@ -64,6 +64,23 @@
 .v1-dialog {
   background: var(--surface-base, #fff);
 }
+/* Keep the brightest yellow on the current day and primary actions. */
+:root[data-theme="dark"] .dashboard-time-stat:first-child {
+  --text-accent: var(--on-accent);
+  --text-muted: #605126;
+  background: #f6e498;
+  border-color: var(--fill-accent);
+}
+:root[data-theme="dark"] .dashboard-time-stat:first-child:hover {
+  background: var(--fill-accent);
+}
+:root[data-theme="dark"] nav a.active {
+  background: var(--surface-accent);
+}
+:root[data-theme="dark"] .brand-icon {
+  background: var(--fill-accent);
+  color: var(--on-accent);
+}
 :root[data-theme="dark"] .primary-button:not(.is-complete):enabled:hover {
   background: var(--text-accent);
 }
@@ -81,7 +98,7 @@
 }
 :root[data-theme="dark"]
   :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
-  border-color: #968b78;
+  border-color: #aa9a6c;
 }
 @media (max-width: 380px) {
   .topbar-actions {
