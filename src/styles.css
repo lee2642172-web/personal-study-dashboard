@@ -1762,7 +1762,7 @@ footer > span:first-child {
 }
 .primary-button {
   background: var(--fill-accent, #6284c6);
-  color: white;
+  color: var(--on-accent, white);
   border: 1px solid var(--border-accent, #6284c6);
   padding: 11px 16px;
   flex-shrink: 0;
@@ -3389,7 +3389,7 @@ footer > span:first-child {
   max-height: 360px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #d5dff0 transparent;
+  scrollbar-color: var(--border-accent, #d5dff0) transparent;
 }
 .today-learning-list:focus-visible {
   outline: 2px solid var(--border-accent, #9bb2d9);
