@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useData } from "./state";
+import { calendarWeekday } from "./dates";
 import { useLocalDate } from "./useLocalDate";
 import {
   studySummary,
@@ -123,7 +124,7 @@ export function StudyTimeChart() {
     period,
     month,
     area || undefined,
-  );
+  ).map((point) => ({ ...point, weekday: calendarWeekday(point.date) }));
   const max = Math.max(0, ...series.map((p) => p.minutes)),
     sum = series.reduce((n, p) => n + p.minutes, 0);
   const selected =
@@ -188,7 +189,7 @@ export function StudyTimeChart() {
       <div className="chart-readout">
         <output aria-live="polite">
           {selected
-            ? `${selected.date.replaceAll("-", ".")} · ${formatTimeT(selected.minutes)}`
+            ? `${selected.date.replaceAll("-", ".")} (${selected.weekday}) · ${formatTimeT(selected.minutes)}`
             : "기록 없음"}
         </output>
         <small>{max ? `최대 ${formatTimeT(max)}` : "학습시간 기록 없음"}</small>
@@ -198,12 +199,12 @@ export function StudyTimeChart() {
         role="group"
         aria-label="날짜별 실제 학습시간"
       >
-        {series.map((point, index) => (
+        {series.map((point) => (
           <button
             key={point.date}
             className={`study-bar ${selected?.date === point.date ? "is-selected" : ""}`}
-            aria-label={`${point.date} 학습시간 ${formatTimeT(point.minutes)}`}
-            title={`${point.date} · ${formatTimeT(point.minutes)}`}
+            aria-label={`${point.date} ${point.weekday}요일 학습시간 ${formatTimeT(point.minutes)}`}
+            title={`${point.date} (${point.weekday}) · ${formatTimeT(point.minutes)}`}
             aria-pressed={selected?.date === point.date}
             onMouseEnter={() => setSelection(point.date)}
             onFocus={() => setSelection(point.date)}
@@ -220,13 +221,13 @@ export function StudyTimeChart() {
               />
             </span>
             <span className="study-bar-date" aria-hidden="true">
-              {series.length <= 7
-                ? `${Number(point.date.slice(5, 7))}/${Number(point.date.slice(-2))}`
-                : index === 0 ||
-                    index === series.length - 1 ||
-                    Number(point.date.slice(-2)) % 5 === 0
-                  ? Number(point.date.slice(-2))
-                  : ""}
+              <span>
+                {period === "7" && `${Number(point.date.slice(5, 7))}/`}
+                {Number(point.date.slice(-2))}
+              </span>
+              <span className="study-bar-weekday" data-weekday={point.weekday}>
+                {point.weekday}
+              </span>
             </span>
           </button>
         ))}

@@ -57,6 +57,11 @@ export const calendarWeekdays = [
   "일",
 ] as const;
 
+export function calendarWeekday(date: string) {
+  const day = new Date(`${date}T12:00:00Z`).getUTCDay();
+  return calendarWeekdays[(day + 6) % 7];
+}
+
 /** Month grid starts on Monday; blanks keep every date under its weekday. */
 export function calendarDates(month: string): (string | null)[] {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || !isDateString(`${month}-01`))

@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createInitialData } from "../src/initialData.ts";
-import { calendarDates, calendarWeekdays } from "../src/dates.ts";
+import {
+  calendarDates,
+  calendarWeekday,
+  calendarWeekdays,
+} from "../src/dates.ts";
 import {
   validCalendarEvent,
   eventError,
@@ -48,11 +52,13 @@ test("Monday-first month grids keep dates in the correct weekday columns across 
     assert.equal(cells[offset], `${month}-01`);
     assert.equal(cells.filter(Boolean).length, count);
     cells.forEach((date, column) => {
-      if (date)
+      if (date) {
+        assert.equal(calendarWeekday(date), calendarWeekdays[column % 7]);
         assert.equal(
           column % 7,
           (new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7,
         );
+      }
     });
     assert.equal(cells[offset + count - 1], `${month}-${count}`);
     assert.ok(cells.slice(offset + count).every((date) => date === null));

@@ -3990,6 +3990,7 @@ footer > span:first-child {
   font-size: 10px;
 }
 .study-bars {
+  container-type: inline-size;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
@@ -4006,7 +4007,7 @@ footer > span:first-child {
   border: 0;
   background: transparent;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 25px;
+  grid-template-rows: minmax(0, 1fr) 42px;
   color: var(--text-muted, #8295b0);
   border-radius: 5px;
 }
@@ -4034,13 +4035,42 @@ footer > span:first-child {
   background: var(--fill-accent, #5c83c7);
 }
 .study-bar-date {
-  font-size: 10px;
-  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+  line-height: 16px;
+  padding-top: 5px;
   min-width: 0;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
-.study-bars.is-dense .study-bar-date {
-  font-size: 9px;
+.study-bar.is-selected .study-bar-date {
+  font-weight: 700;
+  color: var(--text-primary, #405573);
+}
+.study-bar-weekday[data-weekday="토"] {
+  color: var(--text-accent, #4f72b3);
+}
+.study-bar-weekday[data-weekday="일"] {
+  color: var(--text-danger, #bd525e);
+}
+/* On narrow charts keep the full range and thin only the axis labels. */
+@container (max-width: 600px) {
+  .study-bars.is-dense .study-bar-date {
+    visibility: hidden;
+  }
+  .study-bars.is-dense
+    .study-bar:is(:first-child, :nth-child(5n):nth-last-child(n + 4), :last-child)
+    .study-bar-date {
+    visibility: visible;
+  }
+}
+@container (max-width: 250px) {
+  .study-bar-date {
+    font-size: 10px;
+    letter-spacing: -0.4px;
+  }
 }
 .study-chart > .micro-note {
   font-size: 10px;
@@ -4488,9 +4518,6 @@ footer > span:first-child {
   }
   .study-bars.is-dense {
     gap: 2px;
-  }
-  .study-bars.is-dense .study-bar-date {
-    font-size: 8px;
   }
   .schedule-calendar {
     padding: 12px;
@@ -5785,6 +5812,7 @@ footer > span:first-child {
 }
 @media (max-width: 650px) {
   .sync-trigger {
+    min-width: 0;
     font-size: 10px;
   }
   .sync-banner {

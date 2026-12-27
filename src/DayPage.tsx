@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { isDateString, shiftDate, calendarWeekdays } from "./dates";
+import { isDateString, shiftDate, calendarWeekday } from "./dates";
 import { personalPeriod } from "./personalPeriods";
 import { useLocalDate } from "./useLocalDate";
 import { PageHeading } from "./ui";
@@ -18,8 +18,7 @@ export function DayPage() {
       </div>
     );
   const period = personalPeriod(date);
-  const weekday =
-    calendarWeekdays[(new Date(date + "T12:00Z").getUTCDay() + 6) % 7];
+  const weekday = calendarWeekday(date);
   return (
     <div className="daily-page">
       <PageHeading
